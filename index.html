@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Công khai thông tin đất đai</title>
+  <meta name="description" content="Kết quả rà soát công khai bảng giá đất, quy hoạch cấp tỉnh và cấp xã trên cổng/trang thông tin điện tử của chính quyền địa phương – vòng 5 (2026).">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GX9D243PR1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GX9D243PR1');
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Bỏ qua điều hướng</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#/">
+        <img src="assets/img/logo.png" alt="" width="28" height="38">
+        <span>congkhaithongtindatdai<span class="brand-tld">.info</span></span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Mở menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="nav" class="nav">
+        <a href="#/" data-route="home">Trang chủ</a>
+        <a href="#/tinh" data-route="tinh">Cấp tỉnh 2026</a>
+        <a href="#/xa" data-route="xa">Cấp xã 2026</a>
+        <a href="#/vong-1-4" data-route="vong-1-4">Vòng 1–4</a>
+        <a href="#/tai-lieu" data-route="tai-lieu">Tài liệu</a>
+        <a href="#/gioi-thieu" data-route="gioi-thieu">Giới thiệu</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= HOME ================= -->
+    <section class="page" data-page="home">
+      <div class="hero">
+        <div class="wrap">
+          <p class="eyebrow">Vòng khảo sát 5 · Năm 2026</p>
+          <h1>Đánh giá thường niên hiện trạng công khai thông tin đất đai trên cổng thông tin điện tử của chính quyền địa phương</h1>
+          <p class="lede">Kết quả rà soát bảng giá đất và quy hoạch được đăng tải công khai tại 34 tỉnh, thành phố và 3.321 xã, phường, đặc khu theo mô hình chính quyền địa phương hai cấp.</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="entry-grid">
+          <a class="entry" href="#/tinh">
+            <span class="entry-tag">Cấp tỉnh · 34 đơn vị</span>
+            <h2>Bảng giá đất &amp; Quy hoạch tỉnh</h2>
+            <p>Bản đồ Việt Nam thể hiện việc công khai bảng giá đất cấp tỉnh và quy hoạch tỉnh/quy hoạch chung (quyết định phê duyệt, thuyết minh, bản đồ).</p>
+            <span class="entry-go">Xem bản đồ cấp tỉnh →</span>
+          </a>
+          <a class="entry" href="#/xa">
+            <span class="entry-tag">Cấp xã · 3.321 đơn vị</span>
+            <h2>Quy hoạch chung/Quy hoạch đô thị – nông thôn cấp xã</h2>
+            <p>Chọn một trong 34 tỉnh, thành phố để xem bản đồ kết quả công khai quy hoạch của từng xã, phường, đặc khu.</p>
+            <span class="entry-go">Chọn tỉnh →</span>
+          </a>
+          <a class="entry entry-muted" href="#/vong-1-4">
+            <span class="entry-tag">Lưu trữ · 2020–2024</span>
+            <h2>Kết quả các vòng khảo sát 1–4</h2>
+            <p>Bảng giá đất cấp tỉnh, quy hoạch và kế hoạch sử dụng đất cấp huyện theo đơn vị hành chính trước sáp nhập.</p>
+            <span class="entry-go">Xem lưu trữ →</span>
+          </a>
+        </div>
+
+        <div class="stats" id="home-stats" aria-live="polite"></div>
+
+        <div class="home-docs">
+          <div>
+            <h2>Tài liệu</h2>
+            <p>Báo cáo tóm tắt và báo cáo đầy đủ của từng năm khảo sát.</p>
+          </div>
+          <a class="btn" href="#/tai-lieu">Xem tài liệu</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROVINCE MAP ================= -->
+    <section class="page" data-page="tinh" hidden>
+      <div class="wrap page-head">
+        <p class="eyebrow">Vòng 5 · 2026 · Cấp tỉnh</p>
+        <h1>Công khai bảng giá đất và quy hoạch cấp tỉnh</h1>
+      </div>
+      <div class="wrap">
+        <div class="map-layout">
+          <aside class="controls" aria-label="Chọn chỉ tiêu">
+            <div id="prov-indicators"></div>
+          </aside>
+          <div class="map-col">
+            <div id="prov-map" class="map" role="region" aria-label="Bản đồ cấp tỉnh"></div>
+            <div class="legend" id="prov-legend"></div>
+          </div>
+          <aside class="detail" id="prov-detail" aria-live="polite">
+            <p class="muted">Chọn một tỉnh, thành phố trên bản đồ hoặc trong bảng để xem chi tiết và đường dẫn tài liệu.</p>
+          </aside>
+        </div>
+        <div class="table-head">
+          <h2>Bảng kết quả</h2>
+          <input type="search" id="prov-search" placeholder="Tìm tỉnh, thành phố…" aria-label="Tìm tỉnh, thành phố">
+        </div>
+        <div class="table-wrap"><table class="results" id="prov-table"></table></div>
+        <p class="note" id="prov-note"></p>
+      </div>
+    </section>
+
+    <!-- ================= COMMUNE: PROVINCE PICKER ================= -->
+    <section class="page" data-page="xa" hidden>
+      <div class="wrap page-head">
+        <p class="eyebrow">Vòng 5 · 2026 · Cấp xã</p>
+        <h1>Công khai quy hoạch cấp xã theo tỉnh, thành phố</h1>
+        <p class="lede-sm">Chọn tỉnh, thành phố để xem bản đồ các xã, phường, đặc khu. Số liệu cho biết số đơn vị đã công khai đủ ba tài liệu: quyết định phê duyệt, thuyết minh và bản đồ quy hoạch.</p>
+      </div>
+      <div class="wrap">
+        <input type="search" id="xa-prov-search" class="wide-search" placeholder="Tìm tỉnh, thành phố…" aria-label="Tìm tỉnh, thành phố">
+        <div class="prov-grid" id="prov-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= COMMUNE MAP ================= -->
+    <section class="page" data-page="xa-tinh" hidden>
+      <div class="wrap page-head">
+        <a class="back" href="#/xa">← Danh sách 34 tỉnh, thành phố</a>
+        <p class="eyebrow">Vòng 5 · 2026 · Cấp xã</p>
+        <h1 id="xa-title">…</h1>
+        <div class="prov-switch">
+          <label for="xa-prov-select">Chuyển tỉnh:</label>
+          <select id="xa-prov-select"></select>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="map-layout">
+          <aside class="controls" aria-label="Chọn chỉ tiêu">
+            <div id="xa-indicators"></div>
+            <div class="mini-stats" id="xa-stats"></div>
+          </aside>
+          <div class="map-col">
+            <div id="xa-map" class="map" role="region" aria-label="Bản đồ cấp xã"></div>
+            <div class="legend" id="xa-legend"></div>
+          </div>
+          <aside class="detail" id="xa-detail" aria-live="polite">
+            <p class="muted">Chọn một xã, phường trên bản đồ hoặc trong bảng để xem chi tiết và đường dẫn tài liệu.</p>
+          </aside>
+        </div>
+        <div class="table-head">
+          <h2>Bảng kết quả</h2>
+          <input type="search" id="xa-search" placeholder="Tìm xã, phường…" aria-label="Tìm xã, phường">
+        </div>
+        <div class="table-wrap"><table class="results" id="xa-table"></table></div>
+        <p class="note" id="xa-note"></p>
+      </div>
+    </section>
+
+    <!-- ================= ARCHIVE ROUNDS 1-4 ================= -->
+    <section class="page" data-page="vong-1-4" hidden>
+      <div class="wrap page-head">
+        <p class="eyebrow">Lưu trữ · 2020–2024</p>
+        <h1>Kết quả các vòng khảo sát 1–4</h1>
+        <p class="lede-sm">Kết quả các vòng khảo sát trước được giữ nguyên, thể hiện theo đơn vị hành chính tại thời điểm khảo sát (cấp tỉnh và cấp huyện, trước khi sáp nhập).</p>
+      </div>
+      <div class="wrap">
+        <h2 class="sub">Bản đồ kết quả</h2>
+        <div class="entry-grid">
+          <a class="entry" href="https://tinh.congkhaithongtindatdai.info/" target="_blank" rel="noopener">
+            <span class="entry-tag">63 tỉnh, thành phố</span>
+            <h2>Bảng giá đất cấp tỉnh</h2>
+            <span class="entry-go">Mở bản đồ ↗</span>
+          </a>
+          <a class="entry" href="https://qhsdd.congkhaithongtindatdai.info/" target="_blank" rel="noopener">
+            <span class="entry-tag">Cấp huyện</span>
+            <h2>Quy hoạch sử dụng đất cấp huyện</h2>
+            <span class="entry-go">Mở bản đồ ↗</span>
+          </a>
+          <a class="entry" href="https://khsdd.congkhaithongtindatdai.info/" target="_blank" rel="noopener">
+            <span class="entry-tag">Cấp huyện</span>
+            <h2>Kế hoạch sử dụng đất cấp huyện</h2>
+            <span class="entry-go">Mở bản đồ ↗</span>
+          </a>
+        </div>
+        <h2 class="sub">Tài liệu các vòng</h2>
+        <ul class="link-list" id="archive-docs"></ul>
+      </div>
+    </section>
+
+    <!-- ================= DOCUMENTS ================= -->
+    <section class="page" data-page="tai-lieu" hidden>
+      <div class="wrap page-head">
+        <p class="eyebrow">Tài liệu</p>
+        <h1>Báo cáo theo năm</h1>
+        <div class="prov-switch">
+          <label for="doc-year">Chọn năm:</label>
+          <select id="doc-year"></select>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="doc-grid" id="doc-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="page" data-page="gioi-thieu" hidden>
+      <div class="wrap page-head">
+        <p class="eyebrow">Giới thiệu</p>
+        <h1>congkhaithongtindatdai.info</h1>
+      </div>
+      <div class="wrap prose">
+        <p>Trang congkhaithongtindatdai.info là cầu nối tới các cổng/trang thông tin điện tử chính thức của chính quyền địa phương về bảng giá đất và quy hoạch, đồng thời chia sẻ kết quả nghiên cứu thực chứng về công khai thông tin đất đai, góp phần cải thiện điều kiện tiếp cận thông tin đất đai của người dân Việt Nam.</p>
+        <p>Trong bối cảnh Việt Nam đã sắp xếp lại các đơn vị hành chính và triển khai mô hình chính quyền địa phương hai cấp (cấp tỉnh và cấp xã, không còn cấp huyện), từ vòng khảo sát thứ 5 (năm 2026) kết quả được thể hiện theo 34 tỉnh, thành phố và 3.321 xã, phường, đặc khu. Kết quả các vòng 1–4 được giữ nguyên trong mục <a href="#/vong-1-4">Lưu trữ</a>.</p>
+        <p>Trang thông tin này là một trong những kết quả của dự án “Nghiên cứu thực chứng hướng tới thúc đẩy việc tiếp cận thông tin đất đai của người dân trong bối cảnh tổ chức chính quyền địa phương hai cấp” do Chương trình Phát triển Liên Hợp Quốc (UNDP) tại Việt Nam và Liên danh giữa Công ty TNHH Doanh nghiệp xã hội Trung tâm Phát triển và Hội nhập (CDISE) và Công ty Cổ phần DNXH Trung tâm Nghiên cứu Kinh tế và Chiến lược Việt Nam (VESS) phối hợp thực hiện. Hoạt động nghiên cứu của dự án nhằm hỗ trợ chính quyền địa phương trên cả nước đẩy mạnh công khai thông tin đất đai với người dân, góp phần tăng cường hiệu quả quản trị đất đai tại Việt Nam.</p>
+        <h2>Nội dung rà soát vòng 5 (2026)</h2>
+        <h3>Cấp tỉnh</h3>
+        <ul>
+          <li><strong>Bảng giá đất cấp tỉnh:</strong> bảng giá đất lần đầu năm 2026; phần mềm tra cứu giá đất; quyết định bổ sung, điều chỉnh bảng giá đất năm 2026.</li>
+          <li><strong>Quy hoạch tỉnh/Quy hoạch chung:</strong> quyết định phê duyệt; báo cáo thuyết minh; sơ đồ định hướng sử dụng đất/bản đồ quy hoạch.</li>
+        </ul>
+        <h3>Cấp xã</h3>
+        <ul>
+          <li><strong>Quy hoạch chung/Quy hoạch đô thị – nông thôn:</strong> quyết định phê duyệt; báo cáo thuyết minh; bản đồ quy hoạch.</li>
+        </ul>
+        <p class="muted">Một tài liệu được coi là “công khai” khi được đăng tải trên cổng/trang thông tin điện tử của UBND cấp tương ứng tại thời điểm khảo sát. Đường dẫn trên trang này dẫn tới nguồn gốc do nhóm khảo sát ghi nhận; nội dung tại nguồn có thể đã thay đổi sau thời điểm khảo sát.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <section class="partners" aria-labelledby="partners-h">
+    <div class="wrap">
+      <h2 id="partners-h">Đối tác</h2>
+      <div class="partner-row">
+        <img src="assets/img/partners/ireland.png" alt="Ireland">
+        <img src="assets/img/partners/aus4reform.png" alt="Aus4Reform – Australian Aid">
+        <img src="assets/img/partners/undp.png" alt="UNDP" class="tall">
+        <img src="assets/img/partners/rta.png" alt="Real-Time Analytics (RTA)">
+        <img src="assets/img/partners/vess.png" alt="VESS">
+        <img src="assets/img/partners/cdise.png" alt="CDISE">
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">© Bản quyền @ 2026 <strong>CDISE, VESS, RTA và UNDP Việt Nam</strong>. All Rights Reserved.</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

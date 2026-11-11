@@ -1,0 +1,42 @@
+{
+  "_huong_dan": "Mỗi năm là một mục trong 'years'. Loại tài liệu: 'tom-tat' (Báo cáo tóm tắt), 'day-du' (Báo cáo đầy đủ), 'thu-muc' (thư mục tài liệu). 'file' và 'cover' là đường dẫn tương đối trong thư mục round5/ hoặc URL đầy đủ. Bỏ trống 'file' để hiển thị 'Sắp phát hành'. Xem round5/tools/HUONG-DAN-QUAN-TRI.md.",
+  "years": [
+    {
+      "year": 2026,
+      "label": "Năm 2026 – Vòng 5",
+      "items": [
+        { "type": "tom-tat", "title": "Báo cáo tóm tắt kết quả khảo sát công khai thông tin đất đai năm 2026", "file": "", "cover": "" },
+        { "type": "day-du", "title": "Báo cáo đầy đủ kết quả khảo sát công khai thông tin đất đai năm 2026", "file": "", "cover": "" }
+      ]
+    },
+    {
+      "year": 2023,
+      "label": "Năm 2023 – Vòng 4 (2023–2024)",
+      "items": [
+        { "type": "day-du", "title": "Đánh giá việc công khai thông tin quy hoạch, kế hoạch sử dụng đất cấp huyện và bảng giá đất cấp tỉnh năm 2023", "file": "docs/2023/2406_Bao-cao-TCTT-dat-dai-VIE.pdf", "cover": "docs/2023/cover-day-du.jpg" },
+        { "type": "thu-muc", "title": "Tổng hợp tài liệu vòng 4 (2023–2024)", "file": "https://drive.google.com/drive/folders/19k91BPCya2EhJ7CB4kc81xRZZrcd3AlO", "cover": "" }
+      ]
+    },
+    {
+      "year": 2022,
+      "label": "Năm 2022 – Vòng 3 (2022–2023)",
+      "items": [
+        { "type": "thu-muc", "title": "Tổng hợp tài liệu vòng 3 (2022–2023)", "file": "https://drive.google.com/drive/u/0/folders/1cnM-CO4lNE1pv-fJ1ttcAslViP2wZw_A", "cover": "" }
+      ]
+    },
+    {
+      "year": 2021,
+      "label": "Năm 2021 – Vòng 2 (2021–2022)",
+      "items": [
+        { "type": "thu-muc", "title": "Tổng hợp tài liệu vòng 2 (2021–2022)", "file": "https://drive.google.com/drive/u/0/folders/1kcvhXuN-I_E_RvmowJNdVGZqRSWf2FPq", "cover": "" }
+      ]
+    },
+    {
+      "year": 2020,
+      "label": "Năm 2020 – Vòng 1 (2020–2021)",
+      "items": [
+        { "type": "thu-muc", "title": "Tổng hợp tài liệu vòng 1 (2020–2021)", "file": "https://drive.google.com/drive/u/0/folders/14J7FM2oxKnOzDW5THQ82L0v0assZc1Ff", "cover": "" }
+      ]
+    }
+  ]
+}
