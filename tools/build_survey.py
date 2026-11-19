@@ -290,6 +290,9 @@ def main():
     print("\n".join(head))
     print(f"{len(report) - 2} ghi chú -> round5/tools/build-report.txt")
 
+    import export_csv  # same folder; writes the downloadable CSV files
+    export_csv.main()
+
 
 def dump(path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

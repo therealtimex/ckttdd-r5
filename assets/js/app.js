@@ -134,7 +134,7 @@
       'tinh': 'Cấp tỉnh 2026 – Công khai thông tin đất đai',
       'xa': 'Cấp xã 2026 – Công khai thông tin đất đai',
       'xa-tinh': 'Cấp xã 2026 – Công khai thông tin đất đai',
-      'vong-1-4': 'Vòng 1–4 – Công khai thông tin đất đai',
+      'vong-1-4': '2021–2024 – Công khai thông tin đất đai',
       'tai-lieu': 'Tài liệu – Công khai thông tin đất đai',
       'gioi-thieu': 'Giới thiệu – Công khai thông tin đất đai'
     };
@@ -319,7 +319,7 @@
     $(this.o.legendEl).innerHTML = h;
   };
 
-  MapView.prototype.select = function (id, zoom) {
+  MapView.prototype.select = function (id, zoom, focus) {
     var prev = this.selected;
     this.selected = id;
     if (prev && this.layers[prev]) this.layers[prev].setStyle(this.styleOf(this.layers[prev].feature));
@@ -334,6 +334,8 @@
     var row = tb.querySelector('tr[data-id="' + id + '"]');
     if (row) row.classList.add('sel');
     if (this.o.onSelect) this.o.onSelect(id);
+    // Keyboard / screen-reader users land on the details they asked for.
+    if (focus) $(this.o.detailEl + ' h2').focus();
   };
 
   MapView.prototype.clearDetail = function () {
@@ -344,7 +346,7 @@
   MapView.prototype.renderDetail = function (id) {
     var self = this, rec = this.records[id];
     var f = this.layers[id].feature;
-    var h = '<h2>' + esc(this.o.nameOf(f)) + '</h2><p class="sub-name">' + esc(this.o.subOf(f)) + '</p>';
+    var h = '<h2 tabindex="-1">' + esc(this.o.nameOf(f)) + '</h2><p class="sub-name">' + esc(this.o.subOf(f)) + '</p>';
     if (!rec) h += '<p>' + badge(null) + '</p><p class="muted">Đơn vị này chưa có kết quả khảo sát.</p>';
     else {
       this.o.groups.forEach(function (g) {
@@ -363,6 +365,7 @@
       });
     }
     if (this.o.detailExtra) h += this.o.detailExtra(id);
+    h += '<p class="back-table"><a href="#' + this.o.resultsId + '" data-skip>Quay lại bảng kết quả</a></p>';
     $(this.o.detailEl).innerHTML = h;
   };
 
@@ -386,32 +389,62 @@
 
     var head = '';
     if (o.groups.length > 1) {
-      head += '<tr class="group-row"><th></th>' + o.groups.map(function (g) {
-        return '<th colspan="' + g.items.filter(function (i) { return !i.count; }).length + '">' + esc(g.title) + '</th>';
+      head += '<tr class="group-row"><td></td>' + o.groups.map(function (g) {
+        return '<th scope="colgroup" colspan="' + g.items.filter(function (i) { return !i.count; }).length + '">' + esc(g.title) + '</th>';
       }).join('') + '</tr>';
     }
-    head += '<tr><th data-sort="name"' + sortAttr('name') + '>' + esc(o.unitTitle) + '</th>' + cols.map(function (i) {
-      return '<th class="c" data-sort="' + i.key + '"' + sortAttr(i.key) + ' title="' + esc(i.label) + '">' + esc(i.short) + '</th>';
+    head += '<tr>' + sortTh('name', o.unitTitle, o.unitTitle, '') + cols.map(function (i) {
+      return sortTh(i.key, i.short, i.label, 'c');
     }).join('') + '</tr>';
-    function sortAttr(k) { return s.key === k ? ' aria-sort="' + (s.dir > 0 ? 'ascending' : 'descending') + '"' : ''; }
+    // Sorting is a real <button> inside the header so it works with keyboard and screen readers.
+    function sortTh(k, text, label, cls) {
+      var sorted = s.key === k ? ' aria-sort="' + (s.dir > 0 ? 'ascending' : 'descending') + '"' : '';
+      return '<th scope="col" class="' + cls + '"' + sorted + '><button type="button" class="sort" data-sort="' + k + '"' +
+        ' aria-label="' + esc(label) + ' – sắp xếp">' + esc(text) + '</button></th>';
+    }
 
     var body = rows.map(function (r) {
-      return '<tr data-id="' + esc(r.id) + '"' + (r.id === self.selected ? ' class="sel"' : '') + '><td>' + esc(r.name) + '</td>' +
-        cols.map(function (i) { return '<td class="c">' + badge(value(r.rec, i), i) + '</td>'; }).join('') + '</tr>';
+      return '<tr data-id="' + esc(r.id) + '"' + (r.id === self.selected ? ' class="sel"' : '') + '>' +
+        '<th scope="row"><a class="unit-link" href="' + esc(o.hrefOf(r.id)) + '" data-id="' + esc(r.id) + '">' + esc(r.name) + '</a></th>' +
+        cols.map(function (i) { return '<td class="c">' + cell(r, i) + '</td>'; }).join('') + '</tr>';
     }).join('');
     if (!rows.length) body = '<tr><td colspan="' + (cols.length + 1) + '" class="muted">Không tìm thấy kết quả.</td></tr>';
 
+    // A "Có" cell also carries the source links, so they are reachable without the map.
+    function cell(r, i) {
+      var v = value(r.rec, i), h = badge(v, i);
+      var links = (r.rec && r.rec[i.key] && r.rec[i.key].links) || [];
+      links.forEach(function (u, n) {
+        h += ' <a class="cell-link" href="' + esc(safeUrl(u)) + '" target="_blank" rel="noopener noreferrer"' +
+          ' aria-label="' + esc(i.label + ' – ' + r.name + ': mở tài liệu' + (links.length > 1 ? ' ' + (n + 1) + ' trên ' + links.length : '') +
+          ' (' + prettyUrl(u).split('/')[0] + ', mở trong thẻ mới)') + '" title="' + esc(u) + '">↗' + (links.length > 1 ? n + 1 : '') + '</a>';
+      });
+      return h;
+    }
+
     var t = $(o.tableEl);
-    t.innerHTML = '<thead>' + head + '</thead><tbody>' + body + '</tbody>';
-    t.querySelectorAll('th[data-sort]').forEach(function (th) {
-      th.addEventListener('click', function () {
-        var k = th.dataset.sort;
+    t.innerHTML = '<caption class="sr-only">' + esc(o.caption) + '. Bấm tên đơn vị để xem chi tiết; ô “Có” có liên kết mở tài liệu tại nguồn.</caption>' +
+      '<thead>' + head + '</thead><tbody>' + body + '</tbody>';
+    $(o.countEl).textContent = rows.length + ' kết quả';
+    t.querySelectorAll('button.sort').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.dataset.sort;
         self.sort = { key: k, dir: self.sort.key === k ? -self.sort.dir : 1 };
         self.renderTable();
+        var again = t.querySelector('button.sort[data-sort="' + k + '"]');
+        if (again) again.focus();
       });
     });
+    t.querySelectorAll('a.unit-link').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        self.select(a.dataset.id, true, true);
+      });
+    });
+    // Mouse convenience: clicking anywhere else in the row selects it too.
     t.querySelectorAll('tbody tr[data-id]').forEach(function (tr) {
-      tr.addEventListener('click', function () {
+      tr.addEventListener('click', function (e) {
+        if (e.target.closest('a, button')) return;
         self.select(tr.dataset.id, true);
         $(o.mapEl).scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
@@ -442,6 +475,9 @@
         mapEl: 'prov-map', indEl: '#prov-indicators', legendEl: '#prov-legend', detailEl: '#prov-detail',
         tableEl: '#prov-table', searchEl: '#prov-search', groups: PROVINCE_GROUPS,
         unitLabel: 'tỉnh, thành phố', unitTitle: 'Tỉnh, thành phố', selectMaxZoom: 8,
+        countEl: '#prov-count', resultsId: 'prov-results',
+        caption: 'Kết quả công khai bảng giá đất và quy hoạch của 34 tỉnh, thành phố năm 2026',
+        hrefOf: function (id) { return '#/tinh/' + id; },
         idOf: function (f) { return f.properties.ma_tinh; },
         nameOf: function (f) { return f.properties.ten_tinh; },
         subOf: function (f) { return f.properties.loai + ' · mã ' + f.properties.ma_tinh; },
@@ -494,6 +530,9 @@
         mapEl: 'xa-map', indEl: '#xa-indicators', legendEl: '#xa-legend', detailEl: '#xa-detail',
         tableEl: '#xa-table', searchEl: '#xa-search', groups: COMMUNE_GROUPS,
         unitLabel: 'xã, phường', unitTitle: 'Xã, phường, đặc khu', selectMaxZoom: 12,
+        countEl: '#xa-count', resultsId: 'xa-results',
+        caption: 'Kết quả công khai quy hoạch cấp xã năm 2026',
+        hrefOf: function (id) { return '#/xa/' + xaProv + '/' + id; },
         idOf: function (f) { return f.properties.ma_xa; },
         nameOf: function (f) { return f.properties.loai + ' ' + f.properties.ten_xa; },
         subOf: function (f) { return 'Mã ' + f.properties.ma_xa; },
@@ -602,6 +641,17 @@
       ul.dataset.done = '1';
     });
   }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a || a.getAttribute('href').indexOf('#/') === 0) return;
+    var t = document.getElementById(a.getAttribute('href').slice(1));
+    if (!t) return;
+    e.preventDefault();
+    if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
+    t.focus();
+    t.scrollIntoView({ block: 'start' });
+  });
 
   window.addEventListener('hashchange', route);
   route();

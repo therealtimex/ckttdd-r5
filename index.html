@@ -37,7 +37,7 @@
         <a href="#/" data-route="home">Trang chủ</a>
         <a href="#/tinh" data-route="tinh">Cấp tỉnh 2026</a>
         <a href="#/xa" data-route="xa">Cấp xã 2026</a>
-        <a href="#/vong-1-4" data-route="vong-1-4">Vòng 1–4</a>
+        <a href="#/vong-1-4" data-route="vong-1-4">2021–2024</a>
         <a href="#/tai-lieu" data-route="tai-lieu">Tài liệu</a>
         <a href="#/gioi-thieu" data-route="gioi-thieu">Giới thiệu</a>
       </nav>
@@ -52,7 +52,7 @@
         <div class="wrap">
           <p class="eyebrow">Vòng khảo sát 5 · Năm 2026</p>
           <h1>Đánh giá thường niên hiện trạng công khai thông tin đất đai trên cổng thông tin điện tử của chính quyền địa phương</h1>
-          <p class="lede">Kết quả rà soát bảng giá đất và quy hoạch được đăng tải công khai tại 34 tỉnh, thành phố và 3.321 xã, phường, đặc khu theo mô hình chính quyền địa phương hai cấp.</p>
+          <p class="lede">Kết quả rà soát bảng giá đất và quy hoạch được đăng tải công khai tại 34 tỉnh, thành phố và 3.321 xã, phường, đặc khu theo mô hình chính quyền địa phương hai cấp trong khoảng thời gian từ ngày 07 tháng 9 đến hết ngày 21 tháng 9 năm 2026.</p>
         </div>
       </div>
 
@@ -71,8 +71,8 @@
             <span class="entry-go">Chọn tỉnh →</span>
           </a>
           <a class="entry entry-muted" href="#/vong-1-4">
-            <span class="entry-tag">Lưu trữ · 2020–2024</span>
-            <h2>Kết quả các vòng khảo sát 1–4</h2>
+            <span class="entry-tag">Lưu trữ</span>
+            <h2>Kết quả khảo sát 2021–2024</h2>
             <p>Bảng giá đất cấp tỉnh, quy hoạch và kế hoạch sử dụng đất cấp huyện theo đơn vị hành chính trước sáp nhập.</p>
             <span class="entry-go">Xem lưu trữ →</span>
           </a>
@@ -102,17 +102,21 @@
             <div id="prov-indicators"></div>
           </aside>
           <div class="map-col">
-            <div id="prov-map" class="map" role="region" aria-label="Bản đồ cấp tỉnh"></div>
+            <p class="map-skip"><a href="#prov-results" data-skip>Bỏ qua bản đồ, chuyển tới bảng kết quả và đường dẫn tài liệu</a></p>
+            <div id="prov-map" class="map" role="region" aria-label="Bản đồ cấp tỉnh" aria-describedby="prov-map-desc"></div>
+            <p id="prov-map-desc" class="sr-only">Bản đồ chỉ minh họa bằng màu. Toàn bộ kết quả và đường dẫn tới tài liệu của chính quyền địa phương có trong bảng kết quả bên dưới.</p>
             <div class="legend" id="prov-legend"></div>
           </div>
-          <aside class="detail" id="prov-detail" aria-live="polite">
+          <aside class="detail" id="prov-detail" aria-label="Chi tiết đơn vị được chọn">
             <p class="muted">Chọn một tỉnh, thành phố trên bản đồ hoặc trong bảng để xem chi tiết và đường dẫn tài liệu.</p>
           </aside>
         </div>
         <div class="table-head">
-          <h2>Bảng kết quả</h2>
+          <h2 id="prov-results" tabindex="-1">Bảng kết quả</h2>
+          <a class="dl" href="data/survey/ckttdd-2026-cap-tinh.csv" download>Tải toàn bộ dữ liệu cấp tỉnh (CSV)</a>
           <input type="search" id="prov-search" placeholder="Tìm tỉnh, thành phố…" aria-label="Tìm tỉnh, thành phố">
         </div>
+        <p class="sr-only" id="prov-count" aria-live="polite"></p>
         <div class="table-wrap"><table class="results" id="prov-table"></table></div>
         <p class="note" id="prov-note"></p>
       </div>
@@ -149,17 +153,21 @@
             <div class="mini-stats" id="xa-stats"></div>
           </aside>
           <div class="map-col">
-            <div id="xa-map" class="map" role="region" aria-label="Bản đồ cấp xã"></div>
+            <p class="map-skip"><a href="#xa-results" data-skip>Bỏ qua bản đồ, chuyển tới bảng kết quả và đường dẫn tài liệu</a></p>
+            <div id="xa-map" class="map" role="region" aria-label="Bản đồ cấp xã" aria-describedby="xa-map-desc"></div>
+            <p id="xa-map-desc" class="sr-only">Bản đồ chỉ minh họa bằng màu. Toàn bộ kết quả và đường dẫn tới tài liệu của chính quyền địa phương có trong bảng kết quả bên dưới.</p>
             <div class="legend" id="xa-legend"></div>
           </div>
-          <aside class="detail" id="xa-detail" aria-live="polite">
+          <aside class="detail" id="xa-detail" aria-label="Chi tiết đơn vị được chọn">
             <p class="muted">Chọn một xã, phường trên bản đồ hoặc trong bảng để xem chi tiết và đường dẫn tài liệu.</p>
           </aside>
         </div>
         <div class="table-head">
-          <h2>Bảng kết quả</h2>
+          <h2 id="xa-results" tabindex="-1">Bảng kết quả</h2>
+          <a class="dl" href="data/survey/ckttdd-2026-cap-xa.csv" download>Tải toàn bộ dữ liệu cấp xã (CSV)</a>
           <input type="search" id="xa-search" placeholder="Tìm xã, phường…" aria-label="Tìm xã, phường">
         </div>
+        <p class="sr-only" id="xa-count" aria-live="polite"></p>
         <div class="table-wrap"><table class="results" id="xa-table"></table></div>
         <p class="note" id="xa-note"></p>
       </div>
@@ -168,8 +176,8 @@
     <!-- ================= ARCHIVE ROUNDS 1-4 ================= -->
     <section class="page" data-page="vong-1-4" hidden>
       <div class="wrap page-head">
-        <p class="eyebrow">Lưu trữ · 2020–2024</p>
-        <h1>Kết quả các vòng khảo sát 1–4</h1>
+        <p class="eyebrow">Lưu trữ</p>
+        <h1>Kết quả khảo sát 2021–2024</h1>
         <p class="lede-sm">Kết quả các vòng khảo sát trước được giữ nguyên, thể hiện theo đơn vị hành chính tại thời điểm khảo sát (cấp tỉnh và cấp huyện, trước khi sáp nhập).</p>
       </div>
       <div class="wrap">
@@ -219,7 +227,7 @@
       </div>
       <div class="wrap prose">
         <p>Trang congkhaithongtindatdai.info là cầu nối tới các cổng/trang thông tin điện tử chính thức của chính quyền địa phương về bảng giá đất và quy hoạch, đồng thời chia sẻ kết quả nghiên cứu thực chứng về công khai thông tin đất đai, góp phần cải thiện điều kiện tiếp cận thông tin đất đai của người dân Việt Nam.</p>
-        <p>Trong bối cảnh Việt Nam đã sắp xếp lại các đơn vị hành chính và triển khai mô hình chính quyền địa phương hai cấp (cấp tỉnh và cấp xã, không còn cấp huyện), từ vòng khảo sát thứ 5 (năm 2026) kết quả được thể hiện theo 34 tỉnh, thành phố và 3.321 xã, phường, đặc khu. Kết quả các vòng 1–4 được giữ nguyên trong mục <a href="#/vong-1-4">Lưu trữ</a>.</p>
+        <p>Trong bối cảnh Việt Nam đã sắp xếp lại các đơn vị hành chính và triển khai mô hình chính quyền địa phương hai cấp (cấp tỉnh và cấp xã, không còn cấp huyện), từ vòng khảo sát thứ 5 (năm 2026) kết quả được thể hiện theo 34 tỉnh, thành phố và 3.321 xã, phường, đặc khu. Kết quả khảo sát 2021–2024 được giữ nguyên trong mục <a href="#/vong-1-4">Lưu trữ</a>.</p>
         <p>Trang thông tin này là một trong những kết quả của dự án “Nghiên cứu thực chứng hướng tới thúc đẩy việc tiếp cận thông tin đất đai của người dân trong bối cảnh tổ chức chính quyền địa phương hai cấp” do Chương trình Phát triển Liên Hợp Quốc (UNDP) tại Việt Nam và Liên danh giữa Công ty TNHH Doanh nghiệp xã hội Trung tâm Phát triển và Hội nhập (CDISE) và Công ty Cổ phần DNXH Trung tâm Nghiên cứu Kinh tế và Chiến lược Việt Nam (VESS) phối hợp thực hiện. Hoạt động nghiên cứu của dự án nhằm hỗ trợ chính quyền địa phương trên cả nước đẩy mạnh công khai thông tin đất đai với người dân, góp phần tăng cường hiệu quả quản trị đất đai tại Việt Nam.</p>
         <h2>Nội dung rà soát vòng 5 (2026)</h2>
         <h3>Cấp tỉnh</h3>

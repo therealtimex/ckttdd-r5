@@ -25,7 +25,7 @@ round5/
 | `#/tinh` , `#/tinh/<mã tỉnh>` | Bản đồ cấp tỉnh (chọn sẵn một tỉnh) |
 | `#/xa` | Danh sách 34 tỉnh |
 | `#/xa/<mã tỉnh>` , `#/xa/<mã tỉnh>/<mã xã>` | Bản đồ cấp xã của tỉnh |
-| `#/vong-1-4` | Lưu trữ vòng 1–4 |
+| `#/vong-1-4` | Lưu trữ kết quả 2021–2024 |
 | `#/tai-lieu` , `#/tai-lieu/<năm>` | Tài liệu theo năm |
 | `#/gioi-thieu` | Giới thiệu |
 
@@ -65,7 +65,9 @@ Sau khi chạy, đọc `round5/tools/build-report.txt`:
 - `[chưa có dữ liệu]` – đơn vị trên bản đồ không có dòng khảo sát (hiển thị màu xám).
 - `[có nhưng thiếu link]` – trả lời "Có" nhưng không có đường dẫn.
 
-Cuối cùng commit các file trong `round5/data/survey/` và đẩy lên GitHub.
+Lệnh trên cũng tự tạo hai file tải về `data/survey/ckttdd-2026-cap-tinh.csv` và `data/survey/ckttdd-2026-cap-xa.csv` (liên kết "Tải toàn bộ dữ liệu" trên trang). Nếu chỉ cần tạo lại CSV: `python3 tools/export_csv.py`.
+
+Cuối cùng commit các file trong `data/survey/` và đẩy lên GitHub.
 
 ## 2. Thêm báo cáo (mục Tài liệu)
 
