@@ -300,3 +300,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .cell-link:hover { background: #e8eefb; }
 .table-head .dl { font-size: .88rem; font-weight: 500; margin-left: auto; margin-right: 8px; }
 .back-table { margin: 12px 0 0; font-size: .85rem; }
+
+/* post-survey updates */
+.upd-tag { display: inline-block; font-size: .7rem; font-weight: 600; color: #7a5200; background: #fff3d6; border-radius: 999px; padding: 1px 7px; margin-left: 4px; white-space: nowrap; }
+.upd-note { font-size: .82rem; background: #fff8e6; border-left: 3px solid #f2a900; padding: 8px 10px; margin: 0 0 8px; color: var(--ink-2); }

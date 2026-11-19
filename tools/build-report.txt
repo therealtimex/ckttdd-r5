@@ -1,6 +1,6 @@
-Build 2026-11-10T23:00:04
+Build 2026-11-19T02:09:29
 Tỉnh: 34/34 có dữ liệu
-Xã: 3320/3321 có dữ liệu
+Xã: 3321/3321 có dữ liệu
 
 == Cấp tỉnh
 
@@ -9,23 +9,22 @@ Xã: 3320/3321 có dữ liệu
   [tên khác bản đồ, dùng mã] Vĩnh Tuy (bản đúng) (Hà Nội, mã '00283') -> 00283 Vĩnh Tuy
   [tên khác bản đồ, dùng mã] Xã Albá (Gia Lai, mã 23954) -> 23954 Al Bá
   [tên khác bản đồ, dùng mã] Xã Ia HDeh (Gia Lai, mã 24100) -> 24100 Ia Dreh
-  [mã không tồn tại, khớp theo tên] Phúc Lộc (Hà Nội, mã '03739') -> 09739 Phúc Lộc
-  [mã không tồn tại, khớp theo tên] Na Ngoi (Nghệ An, mã 16780) -> 16870 Na Ngoi
+  [sửa mã theo xác nhận của VESS] Phúc Lộc (Hà Nội, mã '03739') -> 09739
+  [sửa mã theo xác nhận của VESS] Na Ngoi (Nghệ An, mã 16780) -> 16870
   [tên khác bản đồ, dùng mã] Ninh Bình (Ninh Bình, mã 14560) -> 14560 Yên Khánh
   [tên khác bản đồ, dùng mã] Phường Nông Trang (chính thức) (Phú Thọ, mã '07894') -> 07894 Nông Trang
-  [mã không tồn tại, khớp theo tên] Bát Tràng (Hà Nội, mã '02') -> 00577 Bát Tràng
-  [trùng, bỏ qua] Bát Tràng (Hà Nội, mã '02') trùng với 00577 Bát Tràng
+  [sửa mã theo xác nhận của VESS] Bát Tràng (Hà Nội, mã '02') -> 10441
   [tên khác bản đồ, dùng mã] Phương Hà Giang 1 (Tuyên Quang, mã '00694') -> 00694 Hà Giang 1
-  [mã không tồn tại, khớp theo tên] Phường Tân Lộc (Cần Thơ, mã 21213) -> 31213 Tân Lộc
+  [sửa mã theo xác nhận của VESS] Phường Tân Lộc (Cần Thơ, mã 21213) -> 31213
   [tên khác bản đồ, dùng mã] Xã Thạch Đông (An Giang, mã 30874) -> 30874 Thạnh Đông
   [tên khác bản đồ, dùng mã] Buôn Mê Thuật (Đắk Lắk, mã 24133) -> 24133 Buôn Ma Thuột
   [tên khác bản đồ, dùng mã] Bạch Định (Tuyên Quang, mã '00832') -> 00832 Bạch Đích
-  [mã không tồn tại, khớp theo tên] Xã Quyết Thắng (Phú Thọ, mã '048074') -> 05323 Quyết Thắng
+  [sửa mã theo xác nhận của VESS] Xã Quyết Thắng (Phú Thọ, mã '048074') -> 05323
   [tên khác bản đồ, dùng mã] Ea Nuôi (Đắk Lắk, mã 24250) -> 24250 Ea Nuôl
   [tên khác bản đồ, dùng mã] Cư M'Găr (Đắk Lắk, mã 24280) -> 24280 Cư M’gar
   [tên khác bản đồ, dùng mã] Ea M'Droh (Đắk Lắk, mã 24286) -> 24286 Ea M’Droh
   [tên khác bản đồ, dùng mã] A Vương (Đà Nẵng, mã 20458) -> 20458 Avương
-  [mã không tồn tại, khớp theo tên] Chiên Đàn (Đà Nẵng, mã 20346) -> 20364 Chiên Đàn
+  [sửa mã theo xác nhận của VESS] Chiên Đàn (Đà Nẵng, mã 20346) -> 20364
   [tên khác bản đồ, dùng mã] M'Drắk (Đắk Lắk, mã 24412) -> 24412 M’Drắk
   [tên khác bản đồ, dùng mã] Cư M'Ta (Đắk Lắk, mã 24436) -> 24436 Cư M’ta
   [tên khác bản đồ, dùng mã] Liên Hiện (Tuyên Quang, mã '01192') -> 01192 Liên Hiệp
@@ -36,4 +35,6 @@ Xã: 3320/3321 có dữ liệu
   [tên khác bản đồ, dùng mã] Chiêm (Tuyên Quang, mã '02287') -> 02287 Chiêm Hoá
   [tên khác bản đồ, dùng mã] Hà Hy Tập (Hà Tĩnh, mã 18652) -> 18652 Hà Huy Tập
   [tên khác bản đồ, dùng mã] Cẩm Giang_chính thức (Hải Phòng, mã 10888) -> 10888 Cẩm Giang
-  [chưa có dữ liệu] Xã Mỹ Đức (Hà Nội, 10441)
+
+== Cập nhật sau khảo sát
+  [2026-11-19] Phường Quyết Thắng (Thái Nguyên) (05455) – từ 2026-11-19_quyet-thang-thai-nguyen.xlsx

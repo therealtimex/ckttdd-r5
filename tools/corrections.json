@@ -1,0 +1,11 @@
+{
+  "_ghi_chu": "Sửa mã xã trong file nguồn theo xác nhận của VESS (email anh Long Phạm, 11/11/2026). Mỗi mục: tỉnh, mã và tên đúng như dòng trong file nguồn, mã đúng theo bản đồ.",
+  "commune_codes": [
+    { "province": "01", "row_name": "Bát Tràng", "row_code": "02", "code": "10441", "note": "Dòng trùng Bát Tràng là xã Mỹ Đức" },
+    { "province": "01", "row_name": "Phúc Lộc", "row_code": "03739", "code": "09739" },
+    { "province": "40", "row_name": "Na Ngoi", "row_code": "16780", "code": "16870" },
+    { "province": "92", "row_name": "Phường Tân Lộc", "row_code": "21213", "code": "31213" },
+    { "province": "25", "row_name": "Xã Quyết Thắng", "row_code": "048074", "code": "05323" },
+    { "province": "48", "row_name": "Chiên Đàn", "row_code": "20346", "code": "20364" }
+  ]
+}

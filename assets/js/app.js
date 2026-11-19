@@ -99,6 +99,11 @@
     if (ind && ind.count) return '<span class="badge ' + (v === 3 ? 'yes' : v === 0 ? 'no' : 'na') + '">' + v + '/3</span>';
     return v ? '<span class="badge yes">Có</span>' : '<span class="badge no">Không</span>';
   }
+  // Records changed after the survey keep their survey-time values in _update.survey;
+  // all counts and statistics use those, the map/table/details show the update.
+  function surveyRec(rec) { return rec && rec._update ? rec._update.survey : rec; }
+  function dmy(iso) { return iso.split('-').reverse().join('/'); }
+
   function allItems(groups) {
     return groups.reduce(function (a, g) { return a.concat(g.items); }, []);
   }
@@ -175,7 +180,8 @@
       return Promise.all(Object.keys(sum).map(function (pc) { return getJSON('data/survey/communes/' + pc + '.json'); })).then(function (cs) {
         cs.forEach(function (c) {
           Object.keys(c.items).forEach(function (k) {
-            if (QH_KEYS.some(function (q) { return c.items[k][q].v; })) xAny++;
+            var sr = surveyRec(c.items[k]);
+            if (QH_KEYS.some(function (q) { return sr[q] && sr[q].v; })) xAny++;
           });
         });
         el.innerHTML =
@@ -275,7 +281,7 @@
     var self = this, n = 0, total = 0;
     (this.features || []).forEach(function (f) {
       total++;
-      var v = value(self.records[self.o.idOf(f)], ind);
+      var v = value(surveyRec(self.records[self.o.idOf(f)]), ind);
       if (ind.count ? v === 3 : v === true) n++;
     });
     return { n: n, total: total };
@@ -347,6 +353,10 @@
     var self = this, rec = this.records[id];
     var f = this.layers[id].feature;
     var h = '<h2 tabindex="-1">' + esc(this.o.nameOf(f)) + '</h2><p class="sub-name">' + esc(this.o.subOf(f)) + '</p>';
+    if (rec && rec._update) {
+      h += '<p class="upd-note"><strong>Cập nhật ngày ' + dmy(rec._update.date) + '</strong> sau khảo sát thực địa. ' +
+        'Tại thời điểm khảo sát (07–21/9/2026) không tìm thấy thông tin; số liệu tổng hợp vẫn giữ theo kết quả khảo sát.</p>';
+    }
     if (!rec) h += '<p>' + badge(null) + '</p><p class="muted">Đơn vị này chưa có kết quả khảo sát.</p>';
     else {
       this.o.groups.forEach(function (g) {
@@ -405,7 +415,8 @@
 
     var body = rows.map(function (r) {
       return '<tr data-id="' + esc(r.id) + '"' + (r.id === self.selected ? ' class="sel"' : '') + '>' +
-        '<th scope="row"><a class="unit-link" href="' + esc(o.hrefOf(r.id)) + '" data-id="' + esc(r.id) + '">' + esc(r.name) + '</a></th>' +
+        '<th scope="row"><a class="unit-link" href="' + esc(o.hrefOf(r.id)) + '" data-id="' + esc(r.id) + '">' + esc(r.name) + '</a>' +
+        (r.rec && r.rec._update ? ' <span class="upd-tag">Cập nhật ' + dmy(r.rec._update.date) + '</span>' : '') + '</th>' +
         cols.map(function (i) { return '<td class="c">' + cell(r, i) + '</td>'; }).join('') + '</tr>';
     }).join('');
     if (!rows.length) body = '<tr><td colspan="' + (cols.length + 1) + '" class="muted">Không tìm thấy kết quả.</td></tr>';
@@ -460,10 +471,12 @@
     });
   }
 
-  function updatedNote(meta) {
+  function updatedNote(meta, items) {
+    var updates = Object.keys(items || {}).filter(function (k) { return items[k]._update; }).length;
     return 'Kết quả khảo sát vòng ' + meta.round + ' (' + meta.year + '), dữ liệu cập nhật ngày ' +
       meta.updated.split('-').reverse().join('/') +
-      '. Đường dẫn dẫn tới nguồn do nhóm khảo sát ghi nhận tại thời điểm khảo sát.';
+      '. Đường dẫn dẫn tới nguồn do nhóm khảo sát ghi nhận tại thời điểm khảo sát.' +
+      (updates ? ' Có ' + updates + ' đơn vị được cập nhật sau khảo sát (đánh dấu “Cập nhật”); các số liệu tổng hợp vẫn theo kết quả khảo sát.' : '');
   }
 
   // ------------------------------------------------------------------ province map
@@ -495,7 +508,7 @@
       provView.setData(feats, r[1].items);
       provView.map.fitBounds([[7.0, 102.1], [23.4, 117.5]]);
       addIslandLabels(provView.map);
-      $('#prov-note').textContent = updatedNote(r[1].meta);
+      $('#prov-note').textContent = updatedNote(r[1].meta, r[1].items);
       if (selectId && provView.layers[selectId]) provView.select(selectId, true);
     });
   }
@@ -572,7 +585,7 @@
         xaView.setData(feats, d[1].items, others);
         xaView.map.fitBounds(xaView.geo.getBounds(), { padding: [10, 10] });
         renderXaStats(p);
-        $('#xa-note').textContent = updatedNote(d[1].meta);
+        $('#xa-note').textContent = updatedNote(d[1].meta, d[1].items);
         if (selectId && xaView.layers[selectId]) xaView.select(selectId, true);
       });
     });

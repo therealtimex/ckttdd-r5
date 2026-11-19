@@ -169,10 +169,21 @@ def indicators(row, qcols, report, label):
 # ---------------------------------------------------------------- build
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--province", required=True, help=".xlsx/.csv path or CSV URL (province survey)")
-    ap.add_argument("--commune", required=True, help=".xlsx/.csv path or CSV URL (commune survey)")
-    ap.add_argument("--updated", default=dt.date.today().isoformat(), help="data date shown on the site (YYYY-MM-DD)")
+    ap.add_argument("--province", default=str(ROOT / "tools" / "source" / "tinh-20261001.xlsx"),
+                    help=".xlsx/.csv path or CSV URL (province survey)")
+    ap.add_argument("--commune", default=str(ROOT / "tools" / "source" / "xa-20261001.xlsx"),
+                    help=".xlsx/.csv path or CSV URL (commune survey)")
+    ap.add_argument("--updated", default="2026-10-01", help="survey data date shown on the site (YYYY-MM-DD)")
+    ap.add_argument("--corrections", default=str(ROOT / "tools" / "corrections.json"),
+                    help="confirmed fixes to commune codes in the source rows")
+    ap.add_argument("--updates-dir", default=str(ROOT / "tools" / "updates"),
+                    help="post-survey updates: YYYY-MM-DD_*.xlsx|csv in the commune format")
     a = ap.parse_args()
+    fixes = {}
+    cpath = Path(a.corrections)
+    if cpath.exists():
+        for fx in json.loads(cpath.read_text(encoding="utf-8")).get("commune_codes", []):
+            fixes[(fx["province"], code(fx["row_code"], 5), norm_name(fx["row_name"], False))] = code(fx["code"], 5)
 
     report = []
     provinces = {g["properties"]["ma_tinh"]: g["properties"]["ten_tinh"] for g in topo_features(GEO / "provinces.json")}
@@ -235,11 +246,15 @@ def main():
         pc = resolve_province(r[c_pname], code(r[c_pcode], 2))
         label = f"{name} ({nfc(r[c_pname])}, mã {r[c_code]!r})"
         mx, kind = None, None
+        fixed = fixes.get((pc, raw, norm_name(name, False)))
+        if fixed:
+            report.append(f"  [sửa mã theo xác nhận của VESS] {label} -> {fixed}")
+            raw = fixed
         # The commune code is authoritative when it exists on the map; the name
         # is only used to repair codes that do not exist at all.
         if raw in communes:
             mx, kind = raw, "code"
-            if norm_name(communes[raw][1], False) != norm_name(name, False):
+            if not fixed and norm_name(communes[raw][1], False) != norm_name(name, False):
                 kind = "code-only"
                 report.append(f"  [tên khác bản đồ, dùng mã] {label} -> {raw} {communes[raw][1]}")
         else:
@@ -264,6 +279,32 @@ def main():
     for mx in sorted(set(communes) - set(com_out)):
         report.append(f"  [chưa có dữ liệu] {communes[mx][2]} {communes[mx][1]} ({provinces[communes[mx][0]]}, {mx})")
 
+    # ---- post-survey updates (shown on the map; statistics keep the survey values)
+    report.append("\n== Cập nhật sau khảo sát")
+    udir = Path(a.updates_dir)
+    for f in sorted(udir.glob("*.xlsx")) + sorted(udir.glob("*.csv")) if udir.exists() else []:
+        m = re.match(r"(\d{4}-\d{2}-\d{2})_", f.name)
+        if not m:
+            sys.exit(f"Update file name must start with YYYY-MM-DD_: {f.name}")
+        rows = read_table(str(f))
+        header, body = rows[0], rows[1:]
+        uq = question_columns(header, COMMUNE_QUESTIONS)
+        uc = find_col(header, r"^xa_id", r"^ma xa", r"^ma phuong")
+        for r in body:
+            if not r or all(x in (None, "") for x in r):
+                continue
+            mx = code(r[uc], 5)
+            if mx not in communes:
+                sys.exit(f"{f.name}: commune code {r[uc]!r} not on the map")
+            label = f"{communes[mx][2]} {communes[mx][1]} ({provinces[communes[mx][0]]})"
+            prev = com_out.get(mx, {})
+            survey = prev.get("_update", {}).get("survey", {k: v for k, v in prev.items() if k != "_update"})
+            com_out[mx] = {**indicators(r, uq, report, label), "_update": {"date": m.group(1), "survey": survey}}
+            report.append(f"  [{m.group(1)}] {label} ({mx}) – từ {f.name}")
+
+    def survey_values(v):
+        return v.get("_update", {}).get("survey") or v
+
     # ---- write
     (OUT / "communes").mkdir(parents=True, exist_ok=True)
     meta = {"round": 5, "year": 2026, "updated": a.updated}
@@ -274,9 +315,10 @@ def main():
         dump(OUT / "communes" / f"{pc}.json", {"meta": meta, "items": items})
         total = sum(1 for c in communes.values() if c[0] == pc)
         s = {"name": provinces[pc], "total": total, "surveyed": len(items)}
+        sv = [survey_values(v) for v in items.values()]
         for k in COMMUNE_QUESTIONS.values():
-            s[k] = sum(1 for v in items.values() if v[k]["v"] is True)
-        s["all3"] = sum(1 for v in items.values() if all(v[k]["v"] is True for k in COMMUNE_QUESTIONS.values()))
+            s[k] = sum(1 for v in sv if v.get(k, {}).get("v") is True)
+        s["all3"] = sum(1 for v in sv if all(v.get(k, {}).get("v") is True for k in COMMUNE_QUESTIONS.values()))
         summary[pc] = s
     dump(OUT / "summary.json", {"meta": meta, "items": summary})
 
@@ -288,7 +330,7 @@ def main():
     ]
     (ROOT / "tools" / "build-report.txt").write_text("\n".join(head + report) + "\n", encoding="utf-8")
     print("\n".join(head))
-    print(f"{len(report) - 2} ghi chú -> round5/tools/build-report.txt")
+    print(f"{len(report) - 2} ghi chú -> tools/build-report.txt")
 
     import export_csv  # same folder; writes the downloadable CSV files
     export_csv.main()

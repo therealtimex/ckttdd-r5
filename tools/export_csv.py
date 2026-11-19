@@ -75,12 +75,13 @@ def main():
     n = 0
     with open(SURVEY / "ckttdd-2026-cap-xa.csv", "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["Mã tỉnh", "Tỉnh, thành phố", "Mã xã", "Loại", "Xã, phường, đặc khu", *header(COMMUNE_COLS), "Ngày cập nhật"])
+        w.writerow(["Mã tỉnh", "Tỉnh, thành phố", "Mã xã", "Loại", "Xã, phường, đặc khu", *header(COMMUNE_COLS), "Ngày cập nhật", "Cập nhật sau khảo sát (ngày)"])
         for p in provinces:
             items = json.loads((SURVEY / "communes" / f"{p['ma_tinh']}.json").read_text(encoding="utf-8"))["items"]
             for c in sorted(features(GEO / "communes" / f"{p['ma_tinh']}.json"), key=lambda c: c["ma_xa"]):
+                rec = items.get(c["ma_xa"])
                 w.writerow([p["ma_tinh"], p["ten_tinh"], c["ma_xa"], c["loai"], c["ten_xa"],
-                            *values(items.get(c["ma_xa"]), COMMUNE_COLS), updated])
+                            *values(rec, COMMUNE_COLS), updated, ((rec or {}).get("_update") or {}).get("date", "")])
                 n += 1
     print(f"CSV: {len(provinces)} tỉnh, {n} xã -> data/survey/ckttdd-2026-cap-*.csv")
 

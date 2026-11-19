@@ -5,37 +5,78 @@
       "year": 2026,
       "label": "Năm 2026 – Vòng 5",
       "items": [
-        { "type": "tom-tat", "title": "Báo cáo tóm tắt kết quả khảo sát công khai thông tin đất đai năm 2026", "file": "", "cover": "" },
-        { "type": "day-du", "title": "Báo cáo đầy đủ kết quả khảo sát công khai thông tin đất đai năm 2026", "file": "", "cover": "" }
+        {
+          "type": "tom-tat",
+          "title": "Đánh giá việc thực hiện công khai thông tin quy hoạch đất đai và bảng giá đất của chính quyền địa phương trên môi trường điện tử năm 2026 – Báo cáo tóm tắt",
+          "file": "docs/2026/2026Review_LandInformationDisclosureOnline_VIE.pdf",
+          "cover": "docs/2026/cover-tom-tat-VIE.jpg"
+        },
+        {
+          "type": "tom-tat",
+          "title": "Review of Local Governments’ Public Disclosure of Land Use Master Plans and Land Pricing Frameworks Online in 2026 – Summary Report (English)",
+          "file": "docs/2026/2026Review_LandInformationDisclosureOnline_ENG.pdf",
+          "cover": "docs/2026/cover-tom-tat-ENG.jpg"
+        },
+        {
+          "type": "day-du",
+          "title": "Báo cáo đầy đủ kết quả khảo sát công khai thông tin đất đai năm 2026",
+          "file": "",
+          "cover": ""
+        }
       ]
     },
     {
       "year": 2023,
       "label": "Năm 2023 – Vòng 4 (2023–2024)",
       "items": [
-        { "type": "day-du", "title": "Đánh giá việc công khai thông tin quy hoạch, kế hoạch sử dụng đất cấp huyện và bảng giá đất cấp tỉnh năm 2023", "file": "docs/2023/2406_Bao-cao-TCTT-dat-dai-VIE.pdf", "cover": "docs/2023/cover-day-du.jpg" },
-        { "type": "thu-muc", "title": "Tổng hợp tài liệu vòng 4 (2023–2024)", "file": "https://drive.google.com/drive/folders/19k91BPCya2EhJ7CB4kc81xRZZrcd3AlO", "cover": "" }
+        {
+          "type": "day-du",
+          "title": "Đánh giá việc công khai thông tin quy hoạch, kế hoạch sử dụng đất cấp huyện và bảng giá đất cấp tỉnh năm 2023",
+          "file": "docs/2023/2406_Bao-cao-TCTT-dat-dai-VIE.pdf",
+          "cover": "docs/2023/cover-day-du.jpg"
+        },
+        {
+          "type": "thu-muc",
+          "title": "Tổng hợp tài liệu vòng 4 (2023–2024)",
+          "file": "https://drive.google.com/drive/folders/19k91BPCya2EhJ7CB4kc81xRZZrcd3AlO",
+          "cover": ""
+        }
       ]
     },
     {
       "year": 2022,
       "label": "Năm 2022 – Vòng 3 (2022–2023)",
       "items": [
-        { "type": "thu-muc", "title": "Tổng hợp tài liệu vòng 3 (2022–2023)", "file": "https://drive.google.com/drive/u/0/folders/1cnM-CO4lNE1pv-fJ1ttcAslViP2wZw_A", "cover": "" }
+        {
+          "type": "thu-muc",
+          "title": "Tổng hợp tài liệu vòng 3 (2022–2023)",
+          "file": "https://drive.google.com/drive/u/0/folders/1cnM-CO4lNE1pv-fJ1ttcAslViP2wZw_A",
+          "cover": ""
+        }
       ]
     },
     {
       "year": 2021,
       "label": "Năm 2021 – Vòng 2 (2021–2022)",
       "items": [
-        { "type": "thu-muc", "title": "Tổng hợp tài liệu vòng 2 (2021–2022)", "file": "https://drive.google.com/drive/u/0/folders/1kcvhXuN-I_E_RvmowJNdVGZqRSWf2FPq", "cover": "" }
+        {
+          "type": "thu-muc",
+          "title": "Tổng hợp tài liệu vòng 2 (2021–2022)",
+          "file": "https://drive.google.com/drive/u/0/folders/1kcvhXuN-I_E_RvmowJNdVGZqRSWf2FPq",
+          "cover": ""
+        }
       ]
     },
     {
       "year": 2020,
       "label": "Năm 2020 – Vòng 1 (2020–2021)",
       "items": [
-        { "type": "thu-muc", "title": "Tổng hợp tài liệu vòng 1 (2020–2021)", "file": "https://drive.google.com/drive/u/0/folders/14J7FM2oxKnOzDW5THQ82L0v0assZc1Ff", "cover": "" }
+        {
+          "type": "thu-muc",
+          "title": "Tổng hợp tài liệu vòng 1 (2020–2021)",
+          "file": "https://drive.google.com/drive/u/0/folders/14J7FM2oxKnOzDW5THQ82L0v0assZc1Ff",
+          "cover": ""
+        }
       ]
     }
   ]

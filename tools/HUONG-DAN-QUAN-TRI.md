@@ -69,6 +69,13 @@ Lệnh trên cũng tự tạo hai file tải về `data/survey/ckttdd-2026-cap-t
 
 Cuối cùng commit các file trong `data/survey/` và đẩy lên GitHub.
 
+### Sửa mã xã và cập nhật sau khảo sát
+
+File nguồn của vòng 5 được lưu trong `tools/source/`. Chạy `python3 tools/build_survey.py` không cần tham số sẽ dùng các file này.
+
+- **Sửa mã xã đã được VESS xác nhận:** thêm vào `tools/corrections.json` (tỉnh, tên và mã như trong dòng nguồn, mã đúng).
+- **Cập nhật một đơn vị sau khảo sát** (ví dụ sau khảo sát thực địa): đặt file có cùng cấu trúc với file XÃ vào `tools/updates/`, tên bắt đầu bằng ngày, ví dụ `2026-11-19_quyet-thang-thai-nguyen.xlsx`. Bản đồ, bảng và trang chi tiết hiển thị thông tin mới kèm nhãn "Cập nhật"; **mọi số liệu tổng hợp** (trang chủ, danh sách tỉnh, số đếm chỉ tiêu) vẫn giữ theo kết quả khảo sát 07–21/9/2026. File CSV có thêm cột ngày cập nhật.
+
 ## 2. Thêm báo cáo (mục Tài liệu)
 
 1. Đặt file vào `round5/docs/<năm>/`, ví dụ `round5/docs/2026/bao-cao-tom-tat-2026.pdf`.
