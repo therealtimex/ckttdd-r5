@@ -260,7 +260,7 @@ a.doc:hover { border-color: var(--navy); box-shadow: var(--shadow); }
 .partner-row {
   display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 24px;
 }
-.partner-row img { height: 52px; width: auto; max-width: 13%; min-width: 0; object-fit: contain; }
+.partner-row img { height: 52px; width: auto; max-width: 16%; min-width: 0; object-fit: contain; }
 .partner-row img.tall { height: 84px; }
 @media (max-width: 700px) {
   .partner-row { flex-wrap: wrap; justify-content: center; gap: 18px 24px; }
