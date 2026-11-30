@@ -304,3 +304,6 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 /* post-survey updates */
 .upd-tag { display: inline-block; font-size: .7rem; font-weight: 600; color: #7a5200; background: #fff3d6; border-radius: 999px; padding: 1px 7px; margin-left: 4px; white-space: nowrap; }
 .upd-note { font-size: .82rem; background: #fff8e6; border-left: 3px solid #f2a900; padding: 8px 10px; margin: 0 0 8px; color: var(--ink-2); }
+
+.map-caveat { margin: 10px 0 0; padding: 8px 12px; border-left: 3px solid #f2a900; background: #fff8e6; color: var(--ink, #1f2a44); font-size: .85rem; line-height: 1.45; border-radius: 0 6px 6px 0; }
+.map-caveat[hidden] { display: none; }

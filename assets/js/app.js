@@ -576,6 +576,7 @@
       }
       sel.value = pc;
       $('#xa-search').value = '';
+      renderMapCaveat(pc);
       $('#xa-detail').innerHTML = '<p class="loading">Đang tải bản đồ…</p>';
       var provFeats = topoFeatures(r[1]);
       var others = provFeats.filter(function (f) { return f.properties.ma_tinh !== pc; });
@@ -589,6 +590,17 @@
         if (selectId && xaView.layers[selectId]) xaView.select(selectId, true);
       });
     });
+  }
+
+  // Province-specific caveats shown under the commune map (requested by VESS, 30/11/2026)
+  var BOUNDARY_NOTE = 'Bản đồ này được vẽ trước thời điểm sáp nhập một phần địa giới của các xã Thịnh Minh, Lương Sơn và phường Kỳ Sơn của tỉnh Phú Thọ vào xã Ba Vì và xã Yên Xuân của thành phố Hà Nội.';
+  var MAP_CAVEATS = { '01': BOUNDARY_NOTE, '25': BOUNDARY_NOTE };
+
+  function renderMapCaveat(pc) {
+    var el = $('#xa-map-caveat'), txt = MAP_CAVEATS[pc];
+    el.textContent = txt ? 'Chú thích: ' + txt : '';
+    el.hidden = !txt;
+    $('#xa-map').setAttribute('aria-describedby', txt ? 'xa-map-desc xa-map-caveat' : 'xa-map-desc');
   }
 
   function renderXaStats(p) {
