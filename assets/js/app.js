@@ -25,7 +25,7 @@
     ] }
   ];
   var COMMUNE_GROUPS = [
-    { title: 'Quy hoạch chung/Quy hoạch đô thị – nông thôn', items: [
+    { title: 'Quy hoạch đô thị – nông thôn/Quy hoạch chung', items: [
       { key: 'qh_tong', label: 'Số tài liệu quy hoạch được công khai (0–3)', short: 'Số tài liệu QH', count: QH_KEYS },
       { key: 'qh_quyet_dinh', label: 'Quyết định phê duyệt quy hoạch', short: 'QĐ phê duyệt' },
       { key: 'qh_thuyet_minh', label: 'Báo cáo thuyết minh quy hoạch', short: 'Thuyết minh' },
